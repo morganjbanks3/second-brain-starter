@@ -1,0 +1,25 @@
+# Received documents (PDFs, statements, scans) live in cloud storage, not git.
+Sources/
+
+# Obsidian per-device UI state. Tracking it makes every phone sync a merge, and a bad merge
+# can silently revert real work. Ignored entirely; the Git plugin is installed once by hand.
+.obsidian/
+Brain/.obsidian/
+Brain/.trash/
+
+# Per-machine logs and state
+agent/vault-sync.log
+agent/vault-sync.log.old
+agent/vault-sync.last
+
+# Claude Code per-machine settings and worktrees
+.claude/settings.local.json
+agent/.claude/settings.local.json
+.claude/worktrees/
+agent/.claude/worktrees/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+__pycache__/

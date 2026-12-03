@@ -1,0 +1,77 @@
+# auto-merge: merge clean claude/* branches into main, then delete them.
+#
+# Cloud and phone Claude Code sessions push to claude/* branches; work on a branch is work
+# nobody sees. A server-side merge would ignore .gitattributes' merge=union, so this does a
+# real `git merge` in the runner: daily notes keep both sides.
+#
+# Clean means: no conflict outside Brain/01 - Daily Notes/ (union) and Brain/NOW.md (generated,
+# main wins). A branch is HELD, never merged, if it conflicts anywhere else or touches .github/
+# or .claude/settings*.json: a branch must not be able to change this Action or permissions.
+name: auto-merge
+on:
+  push:
+    branches: ["claude/**"]
+  schedule:
+    # Retry every 6 h for a push that raced Vault Sync. Not hourly: each run bills a minute of Actions time.
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+concurrency:
+  group: auto-merge
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge clean claude/* branches
+        shell: bash
+        run: |
+          set -u
+          git config user.name "vault auto-merge"
+          git config user.email "auto-merge@users.noreply.github.com"
+          git fetch origin '+refs/heads/claude/*:refs/remotes/origin/claude/*' --prune
+          merged=(); held=()
+          for ref in $(git for-each-ref --format='%(refname:short)' 'refs/remotes/origin/claude/'); do
+            b="${ref#origin/}"
+            if git merge-base --is-ancestor "$ref" HEAD; then merged+=("$b"); continue; fi   # already in main
+            if git diff --name-only HEAD..."$ref" | grep -qE '^(\.github/|(agent/)?\.claude/settings[^/]*\.json$)'; then
+              held+=("$b (touches .github or permissions)"); continue
+            fi
+            if ! git merge --no-ff --no-edit -m "auto-merge: $b" "$ref" >/dev/null 2>&1; then
+              bad=0
+              while IFS= read -r f; do
+                case "$f" in
+                  "Brain/01 - Daily Notes/"*.md)
+                    git show ":1:$f" > /tmp/base 2>/dev/null || : > /tmp/base
+                    git show ":2:$f" > /tmp/ours; git show ":3:$f" > /tmp/theirs
+                    git merge-file --union /tmp/ours /tmp/base /tmp/theirs; cp /tmp/ours "$f"; git add -- "$f" ;;
+                  "Brain/NOW.md") git checkout --ours -- "$f"; git add -- "$f" ;;
+                  *) bad=1 ;;
+                esac
+              done < <(git diff --name-only --diff-filter=U)
+              if [ "$bad" = 1 ]; then
+                held+=("$b (conflict: $(git diff --name-only --diff-filter=U | grep -v '^Brain/01 - Daily Notes/' | head -3 | tr '\n' ' '))")
+                git merge --abort; continue
+              fi
+              git commit --no-edit -m "auto-merge: $b (daily notes as union)" >/dev/null
+            fi
+            merged+=("$b")
+          done
+          if [ ${#merged[@]} -gt 0 ]; then
+            for i in 1 2 3; do
+              git push origin HEAD:main && break
+              echo "push raced (Vault Sync?); retrying"; sleep 20
+              git fetch origin main && git merge --no-edit origin/main || { git merge --abort; exit 1; }
+            done
+            for b in "${merged[@]}"; do git push origin --delete "$b" || true; done
+          fi
+          {
+            echo "### auto-merge"
+            echo "Merged and deleted: ${merged[*]:-none}"
+            echo "Held (listed in Brain/NOW.md until merged by hand): ${held[*]:-none}"
+          } >> "$GITHUB_STEP_SUMMARY"

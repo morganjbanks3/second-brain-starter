@@ -1,0 +1,9 @@
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
+*.ps1 text eol=crlf
+*.vbs text eol=crlf
+
+# Daily notes: several sessions append to the same day's note, so a merge keeps both sides.
+Brain/01[[:space:]]-[[:space:]]Daily[[:space:]]Notes/*.md merge=union
