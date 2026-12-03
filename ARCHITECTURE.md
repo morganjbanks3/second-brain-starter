@@ -51,7 +51,12 @@ hourly and should never be trusted from memory.
 
 A routine you say often in different words becomes a skill with a fixed procedure and a fixed
 report: `/sync-brain` (save everything), `/eod` (end of day plus a message to tomorrow),
-`/next` (three sized options for what to do now), `/morning` (the brief).
+`/next` (three sized options for what to do now), `/morning` (the brief), `/weekly` (the
+review), `/scout` (find the next skill, connector or automation worth adding).
+
+The system grows itself: `/scout` reads the daily notes for work done by hand three or more
+times and proposes a skill or automation for it, and the Task Queue gives idle sessions
+something useful to do. Every proposal needs a yes, and every yes or no lands in Decisions.md.
 
 ## 5. Sync: nothing lives on one device
 

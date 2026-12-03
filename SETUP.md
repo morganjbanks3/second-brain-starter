@@ -23,7 +23,8 @@ Read [ARCHITECTURE.md](ARCHITECTURE.md) first so you know why each piece exists.
 
 ## Step 1: The interview
 
-Run [QUESTIONNAIRE.md](QUESTIONNAIRE.md), Rounds 1 to 6. Round 6 is optional; offer to skip it.
+Run [QUESTIONNAIRE.md](QUESTIONNAIRE.md), Rounds 1 to 7. Round 6 is optional; offer to skip it.
+Round 7 (quick wins) is not optional: it drives the first week.
 
 ## Step 2: The plan
 
@@ -34,6 +35,9 @@ Show one screen:
 - The skills you will install and what each word triggers.
 - The sync setup for their computer and phone.
 - Every default you chose for a skipped answer.
+- **Day-one wins:** the five automations from [AUTOMATIONS.md](AUTOMATIONS.md) that fit their
+  answers best (Rounds 2, 5 and 7), one line each on what it does for *them*. These are
+  proposals; each gets its own yes in Step 10.
 
 Wait for "go". Adjust and re-show if they change anything.
 
@@ -46,7 +50,10 @@ Wait for "go". Adjust and re-show if they change anything.
 2. Copy `template/Brain/` into `Brain/` and fill every `{{PLACEHOLDER}}`:
    - `VAULT-INDEX.md`, `Active Priorities.md`, `NOW.md`
    - `09 - Resources/Decisions.md`, `Watchlist.md`, `Lessons.md`, `Daily Note Template.md`,
-     `Morning Brief.md`
+     `Morning Brief.md`, `Task Queue.md`
+   - Seed the board and Watchlist from the interview: every "who's waiting" answer (Q11) that
+     names a real deadline becomes an `Active Priorities` item, and every "waiting on someone"
+     becomes a Watchlist row. The vault should not open empty.
 3. In each area folder, write a folder index note named after the folder (`type: index`) and,
    for each active area, a first note with its "Who's waiting" line from Q11.
 4. Write one note per person from Q9 in the right folder (`People/` under the personal folder
@@ -74,8 +81,10 @@ Say what each one does in one line.
 2. If this folder is not yet their own private GitHub repo, create one with them:
    `gh repo create <name> --private --source . --push` (install the GitHub CLI `gh` first and
    have them run `gh auth login` themselves), or through the GitHub website.
-3. Remove anything from the starter that their vault doesn't need: `QUESTIONNAIRE.md` and
-   `SETUP.md` move to `08 - Archive/Setup/`; `template/` is deleted once everything is filled.
+3. Remove anything from the starter that their vault doesn't need: `QUESTIONNAIRE.md`,
+   `SETUP.md` and `AUTOMATIONS.md` move to `Brain/08 - Archive/Setup/` (`/scout` reads the
+   catalog there later); `template/` is deleted once everything is filled. Do this after
+   Step 10, not before.
 4. Commit: `Set up the vault and boot config`. Push. Show `git status -sb`.
 
 ## Step 7: Sync
@@ -98,13 +107,35 @@ Have them open Obsidian, choose **Open folder as vault**, and pick `Brain/`. Sho
 daily note and VAULT-INDEX. Suggest two settings: Files and links → "New link format: shortest
 path when possible"; Daily notes core plugin → folder `01 - Daily Notes`, format `YYYY-MM-DD`.
 
-## Step 9: Connectors (optional, after setup)
+## Step 9: Connectors
 
-From Q18: suggest the Claude connectors that match their tools (Gmail or Outlook, Google
-Calendar, Google Drive). One line each on what it unlocks. They connect them in the Claude app.
+From Q18: propose the Claude connectors that match their tools (Gmail or Outlook, Google
+Calendar, Google Drive, and anything else they named). One line each on what it unlocks, e.g.
+"Calendar: the morning brief knows your day; meeting prep runs before each call." They connect
+them in the Claude app (Settings → Connectors); you never handle the sign-in. Most day-one wins
+need email and calendar, so this step comes before Step 10.
 
-## Step 10: Hand-off
+## Step 10: Scout and the first week
 
-Tell them, in under ten lines: the four words that matter (`good morning`, `sync brain`,
-`what's next`, `I'm done`), where the board is, and that the first week will need a few
-corrections, which the agent folds into `Lessons.md`. Then run `/sync-brain`.
+1. **Run `/scout`** (it is installed in Step 5). On a fresh vault it leans on the interview
+   instead of daily notes: inventory skills, connectors and scheduled jobs; run
+   `npx skills find <topic>` for each area and each Round 7 answer; read any promising skill's
+   SKILL.md before suggesting it. Propose at most three skills or connectors, each with why,
+   cost and risk.
+2. **Build the day-one wins they approved**, one at a time, from AUTOMATIONS.md. Prove each
+   fires (a test run, a log line, a daily-note line) before starting the next.
+3. **Fill the Task Queue** with three to five unattended tasks from their answers (importing
+   old notes, person notes, Job notes, a research brief on their top priority).
+4. **Do one task now**, the most useful one that fits in 15 minutes, so they see the system
+   produce something real on day one.
+5. **Write a First Week plan** to the daily note: day 1 morning brief, day 2 inbox triage
+   trial, day 3 a Task Queue item, day 5 the first `/weekly`, plus the date for the next `/scout`.
+
+Record every yes and no in `Decisions.md`.
+
+## Step 11: Hand-off
+
+Tell them, in under twelve lines: the words that matter (`good morning`, `what's next`,
+`sync brain`, `weekly review`, `scout`, `I'm done`), where the board is, what is now running on
+its own, and that the first week will need a few corrections, which the agent folds into
+`Lessons.md`. Then run `/sync-brain`.

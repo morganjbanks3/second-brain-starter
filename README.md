@@ -25,6 +25,17 @@ The agent interviews you first ([QUESTIONNAIRE.md](QUESTIONNAIRE.md), about 30 t
 in short rounds), shows you the plan, and builds nothing until you say go. Then it writes your
 boot config, your vault, your skills and your sync job.
 
+It doesn't stop at an empty system. Before it hands over, it:
+- **seeds your board and watchlist** from what you told it, so day one isn't a blank page;
+- **scouts for skills and connectors** that fit your work and proposes the best three;
+- **proposes five automations** from [AUTOMATIONS.md](AUTOMATIONS.md) matched to your answers
+  (morning brief, inbox triage, meeting prep, follow-up queue, month-end close and more), and
+  builds the ones you approve;
+- **does one real task** from your new Task Queue so you see output on day one, and writes a
+  first-week plan.
+
+Nothing gets installed, connected, scheduled or sent without your yes.
+
 ## What you end up with
 
 | Piece | What it does |
@@ -36,7 +47,8 @@ boot config, your vault, your skills and your sync job.
 | `Brain/09 - Resources/Decisions.md` | Settled questions, so nothing gets re-argued. |
 | `Brain/09 - Resources/Watchlist.md` | Everything waiting on another person, with a nudge date. |
 | `Brain/01 - Daily Notes/` | One log per day, appended by every session. |
-| Skills: `/sync-brain`, `/eod`, `/next`, `/morning` | One-word commands for the routines. |
+| `Brain/09 - Resources/Task Queue.md` | Work the agent can do while you're busy. |
+| Skills: `/morning`, `/next`, `/sync-brain`, `/eod`, `/weekly`, `/scout` | One-word commands for the routines. `/scout` finds new skills, connectors and automations for you. |
 | Vault Sync | A scheduled job that commits and pushes the vault every 15 minutes. |
 
 Read [ARCHITECTURE.md](ARCHITECTURE.md) for how the pieces fit and why each one exists.

@@ -100,7 +100,20 @@ index updated, today's daily note appended, `Active Priorities` reconciled, the 
 sweep I didn't check.
 
 **Commands.** "Sync brain" or "sweep" means `/sync-brain`. "I'm done" or "good night" means
-`/eod`. "What's next" means `/next`.
+`/eod`. "What's next" means `/next`. "Weekly review" means `/weekly` (suggest it on
+{{WEEKLY_REVIEW_DAY}}). "Scout" means `/scout`.
+
+**Ask for what would help.** When a skill, connector, key or scheduled job would make the work
+better, cheaper or possible, say so in one line: what it is, what it unlocks, the cost. Never
+work around a missing one silently. Before a new kind of task, check installed skills and
+`npx skills find <topic>`; suggest one only when it clearly beats what's installed. Never install
+without a yes.
+
+**Spot the repeat.** When {{NAME}} asks for the same kind of thing a third time, propose turning
+it into a skill or an automation (`AUTOMATIONS.md`), once.
+
+**Idle time is queue time.** When asked to work unattended, take the top row of
+`09 - Resources/Task Queue.md`. Every session adds fitting work to the queue.
 
 **Vault Sync.** A scheduled job commits, rebases and pushes the vault every 15 minutes
 (`agent/vault-sync.log`). A logged `UNSYNCED` or a `VAULT SYNC FAILED` file on the desktop

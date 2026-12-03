@@ -64,8 +64,8 @@ designed to be edited.
 ## Round 5: Your day and your tools
 
 17. What does a normal weekday look like? Wake time, work hours, when you could read a morning
-    brief, when you wrap up.
-    *Builds: the morning brief time, the end-of-day routine, the quiet hours.*
+    brief, when you wrap up, and which day suits a 20-minute weekly review.
+    *Builds: the morning brief time, the end-of-day routine, the weekly review day.*
 18. Which tools do you already live in? Email (Gmail or Outlook), calendar, Google Drive or
     OneDrive, a task app, a CRM, accounting software, spreadsheets.
     *Builds: which connectors to set up, and where living documents go.*
@@ -80,6 +80,14 @@ designed to be edited.
 21. Health, training or routines you want tracked?
 22. Interests, values, things that matter to you that the agent should know?
 23. Anything you've learned about how you work best, or where you tend to stall?
+
+## Round 7: Quick wins
+
+24. What eats the most time in a normal week that you wish someone else did?
+25. What do you keep forgetting, or remember too late? (Follow-ups, renewals, birthdays, bills.)
+26. What do you look up over and over? (A number, a document, a password-free fact, a process.)
+27. If the agent could take one thing off your plate by Friday, what would it be?
+    *Builds: the first-week automations (AUTOMATIONS.md), the Task Queue, and the first /scout.*
 
 ---
 
